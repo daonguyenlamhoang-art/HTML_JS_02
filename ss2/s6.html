@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let nameBook = prompt("Nhập tên sách:").toUpperCase();
+        console.log("Tên sách:" + nameBook);
+
+        let nameBorrower = prompt("Nhập tên người mượn:").toLocaleUpperCase();
+        console.log("Tên người mượn:" + nameBorrower);
+
+        let statusBook = prompt("Nhập trạng thái sách (có sẵn | đã vay | không có sẵn):").toLocaleLowerCase();
+        console.log("Trạng thái sách:" + statusBook);
+
+        let card_status = prompt("Bạn có thẻ thư viện không? (true / false)");
+        console.log("Có thẻ thư viện:" + card_status);
+
+        let date = +prompt("Nhập số ngày mượn sách:");
+        console.log("Số ngày mượn:" + date);
+
+        if (statusBook === "có sẵn" && card_status === "true") {
+            console.log("Kết quả mượn: Chúc mừng, bạn có thể mượn sách này");
+        } else if (statusBook === "đã vay" && date < 30) {
+            if (card_status === "true") {
+                console.log("Kết quả mượn: Sách được mượn, vui lòng đợi khi trả lại");
+            } else {
+                console.log("Kết quả mượn: Bạn không thể mượn sách nếu không có thẻ thư viện");
+            }
+        } else if (statusBook === "không có sẵn") {
+            console.log("Kết quả mượn: Sách hiện tại không có sẵn trong thư viện, bạn có thể đăng ký vay sau");
+        } else {
+            console.log("Thông tin không hợp lệ, vui lòng nhập lại");
+        }
+    </script>
+</body>
+
+</html>
